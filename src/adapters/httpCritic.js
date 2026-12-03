@@ -5,7 +5,7 @@ import { buildCriticPrompt, parseChallenges } from '../domain/criticPrompt.js';
 export function openAiCompatibleCritic({ name, baseUrl, model, apiKey, fetch = globalThis.fetch, timeoutMs = 20_000 }) {
   return {
     name,
-    async critique(d) {
+    async critique(d, frame = null) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeoutMs);
       try {
@@ -13,7 +13,7 @@ export function openAiCompatibleCritic({ name, baseUrl, model, apiKey, fetch = g
           method: 'POST',
           signal: ctrl.signal,
           headers: { 'Content-Type': 'application/json', ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}) },
-          body: JSON.stringify({ model, temperature: 0.4, max_tokens: 400, messages: [{ role: 'user', content: buildCriticPrompt(d) }] }),
+          body: JSON.stringify({ model, temperature: 0.4, max_tokens: 400, messages: [{ role: 'user', content: buildCriticPrompt(d, frame) }] }),
         });
         if (!res.ok) throw Object.assign(new Error(`${name} http ${res.status}`), { status: res.status });
         const body = await res.json();

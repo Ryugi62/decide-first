@@ -46,7 +46,7 @@ export function editCommitment(d) {
   throw new DomainError('NOTHING_TO_EDIT');
 }
 
-export function attachCritique(d, { critic, challenges, attempts = [], now }) {
+export function attachCritique(d, { critic, challenges, attempts = [], stability = null, now }) {
   need(d.commitment !== null, 'COMMITMENT_REQUIRED');
   need(d.critique === null, 'CRITIQUE_EXISTS');
   const cs = (challenges || []).filter(hasText);
@@ -54,7 +54,7 @@ export function attachCritique(d, { critic, challenges, attempts = [], now }) {
   return freeze({
     ...d,
     critique: freeze({
-      critic, at: now, attempts: freeze([...attempts]),
+      critic, at: now, attempts: freeze([...attempts]), stability,
       challenges: freeze(cs.map((text) => freeze({ text: text.trim(), verdict: null, reason: null }))),
     }),
   });

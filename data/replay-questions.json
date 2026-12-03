@@ -1,0 +1,15 @@
+{
+  "note": "Replay set: already-resolved public tech/business questions, used only for practice and demo. Always reported as source=replay, never as real founder outcomes. askedAt = a date before the outcome was known; resolveBy within 7 days.",
+  "questions": [
+    { "id": "rp-01", "question": "Will OpenAI release GPT-4 to the public this week?", "options": ["yes", "no"], "askedAt": "2023-03-10T09:00:00Z", "resolveBy": "2023-03-17", "happened": "yes", "source": "Wikipedia: GPT-4 (released 2023-03-14)" },
+    { "id": "rp-02", "question": "Will Apple announce a mixed-reality headset at WWDC this week?", "options": ["yes", "no"], "askedAt": "2023-06-01T09:00:00Z", "resolveBy": "2023-06-07", "happened": "yes", "source": "Wikipedia: Apple Vision Pro (announced 2023-06-05)" },
+    { "id": "rp-03", "question": "Will FTX file for bankruptcy within a week?", "options": ["yes", "no"], "askedAt": "2022-11-08T09:00:00Z", "resolveBy": "2022-11-15", "happened": "yes", "source": "Wikipedia: Bankruptcy of FTX (filed 2022-11-11)" },
+    { "id": "rp-04", "question": "Will Silicon Valley Bank still be operating independently at the end of this week?", "options": ["yes", "no"], "askedAt": "2023-03-08T09:00:00Z", "resolveBy": "2023-03-12", "happened": "no", "source": "Wikipedia: Collapse of Silicon Valley Bank (closed by regulators 2023-03-10)" },
+    { "id": "rp-05", "question": "Will Twitter change its brand name within the next 7 days?", "options": ["yes", "no"], "askedAt": "2023-07-20T09:00:00Z", "resolveBy": "2023-07-27", "happened": "yes", "source": "Wikipedia: Twitter (rebranded to X, 2023-07-23/24)" },
+    { "id": "rp-06", "question": "Will Sam Altman be reinstated as OpenAI CEO within a week of his removal?", "options": ["yes", "no"], "askedAt": "2023-11-18T09:00:00Z", "resolveBy": "2023-11-25", "happened": "yes", "source": "Wikipedia: Removal of Sam Altman from OpenAI (return agreed 2023-11-21/22)" },
+    { "id": "rp-07", "question": "Will Meta's Threads pass 100 million sign-ups within its first week?", "options": ["yes", "no"], "askedAt": "2023-07-05T09:00:00Z", "resolveBy": "2023-07-12", "happened": "yes", "source": "Wikipedia: Threads (social network) (100M sign-ups within about five days)" },
+    { "id": "rp-08", "question": "Will Reddit reverse its API pricing change during the subreddit blackout week?", "options": ["yes", "no"], "askedAt": "2023-06-11T09:00:00Z", "resolveBy": "2023-06-18", "happened": "no", "source": "Wikipedia: 2023 Reddit API controversy (pricing kept)" },
+    { "id": "rp-09", "question": "Will Google make Gemini Ultra available to the public at the Gemini launch this week?", "options": ["yes", "no"], "askedAt": "2023-12-04T09:00:00Z", "resolveBy": "2023-12-10", "happened": "no", "source": "Wikipedia: Gemini (language model) (Ultra released February 2024)" },
+    { "id": "rp-10", "question": "Will Microsoft close its Activision Blizzard acquisition by the original 18 July deadline?", "options": ["yes", "no"], "askedAt": "2023-07-12T09:00:00Z", "resolveBy": "2023-07-18", "happened": "no", "source": "Wikipedia: Acquisition of Activision Blizzard by Microsoft (closed 2023-10-13)" }
+  ]
+}

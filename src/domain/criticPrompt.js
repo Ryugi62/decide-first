@@ -1,11 +1,12 @@
 // The critic sees the founder's call and reasons, never the probability,
 // and is asked only for the strongest case against — never for a recommendation.
 
-export function buildCriticPrompt(d) {
+export function buildCriticPrompt(d, frame = null) {
   const c = d.commitment;
   const others = d.options.filter((o) => o !== c.option);
   return [
     'You are a skeptical reviewer for a startup founder.',
+    ...(frame ? [frame.lens] : []),
     `Decision: ${d.question}`,
     `Options: ${d.options.join(' | ')}`,
     `The founder has already chosen: "${c.option}".`,

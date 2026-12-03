@@ -46,6 +46,8 @@ gathering the strongest counter-arguments, recording the call, and reviewing it 
 - AC6 Given provider A returns 429 then 429, When critique is requested, Then A is tried twice, provider B is tried, and on B failure the offline critic answers; the decision records which critic answered.
 - AC7 Given no providers configured, When critique is requested, Then the offline critic answers (≥3 challenges) with cost 0.
 - AC8 Given resolved decisions of source real and replay, When the report is built, Then counts, Brier (committed / final), critique delta and flip rate are reported per source.
+- AC10 Given one critic asked under 4 frames (neutral / investor / customer / operator), When a challenge appears in ≥3 frames, Then it is "stable"; if none does, the critique is "unstable" and shown as brainstorm, not evidence; if a frame fails, "insufficient" and the offline critic answers.
+- AC11 Given the replay set, Then it has ≥10 resolved public questions with both outcomes, each with a source, each valid as a short-loop decision.
 - AC9 Given step timestamps, When the report is built, Then minutes per decision (created → finalized) are reported (input to the Time-Saved Report).
 
 ## Architecture
