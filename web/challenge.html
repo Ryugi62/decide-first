@@ -46,7 +46,7 @@ function render(i) {
         <label class="choice"><input type="radio" name="v" value="reject"><span>No, I've covered this<small>Say how, in one line</small></span></label>
       </div>
       <label class="field"><span class="label">One line on why</span>
-        <input class="input" id="r" placeholder="e.g. what you checked, or what you'll change" autocomplete="off"></label>
+        <input class="input" id="r" placeholder="e.g. what you checked" autocomplete="off"></label>
       <p class="error" id="err" role="alert"></p>
     </form>`;
   setCta(`<button class="btn primary" id="go" form="f" type="submit">${last ? 'Done — make my final call' : 'Next challenge'}</button>`);

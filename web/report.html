@@ -21,18 +21,18 @@ const n2 = (x) => (x === null ? '—' : x.toFixed(2));
 const pc = (x) => (x === null ? '—' : `${Math.round(x * 100)}%`);
 
 function block(title, s, note, practice) {
-  if (s.finalized === 0) return `<h2>${title}</h2><p class="caption">Nothing here yet.${practice ? ' <a class="inline" href="practice.html">Practice on a past question</a>' : ''}</p>`;
+  if (s.finalized === 0) return `<h2>${title}</h2><p class="caption">Nothing here yet.</p>${practice ? '<a class="linkrow" href="practice.html"><span>Practice on a past question</span><span aria-hidden="true">›</span></a>' : ''}`;
   const delta = s.critiqueDelta;
   const head = delta === null
-    ? `<p class="verdict">Record one outcome to see your score.</p><p class="caption">${s.unresolved} call${s.unresolved === 1 ? '' : 's'} waiting for what happened.</p>`
-    : `<p class="hero-num ${delta > 0.001 ? 'good' : delta < -0.001 ? 'bad' : ''}">Your miss: ${n2(s.brierCommitted)} → ${n2(s.brierFinal)}</p>
-       <p class="caption">Before the AI → after it. 0 is perfect, 0.25 is a coin flip. Lower is better.</p>
+    ? `<div class="empty-mini"><img src="${emoji('1F4C5')}" alt="" width="48" height="48"><p class="verdict">Record one outcome to see your score.</p></div><p class="caption">${s.unresolved} call${s.unresolved === 1 ? '' : 's'} waiting for what happened.</p>`
+    : `<p class="hero-num">Your miss: <span class="${delta > 0.001 ? 'good' : delta < -0.001 ? 'bad' : ''}">${n2(s.brierCommitted)} → ${n2(s.brierFinal)}</span></p>
+       <p class="caption">Before the AI → after it. 0.25 is a coin flip. Lower is better. (This is the Brier score.)</p>
        ${s.resolved < ENOUGH
          ? `<p class="verdict">Too early to tell: ${s.resolved} resolved. ${ENOUGH - s.resolved} more and this becomes reliable.</p>`
          : `<p class="verdict ${delta > 0.001 ? 'good' : delta < -0.001 ? 'bad' : ''}">${delta > 0.001 ? 'After the AI critique, your calls got more accurate.' : delta < -0.001 ? 'After the AI critique, your calls got less accurate.' : 'The AI critique didn’t change your accuracy.'}</p>`}`;
   const rows = [
     ['Calls resolved', `${s.resolved} / ${s.finalized}`],
-    ['Calls you changed', s.flipRate === null ? null : pc(s.flipRate)],
+    ['Calls you changed', s.flipRate === null ? null : `${Math.round(s.flipRate * s.finalized)} of ${s.finalized}`],
     ['Challenges you found fair', s.challengesAccepted + s.challengesRejected ? `${s.challengesAccepted} / ${s.challengesAccepted + s.challengesRejected}` : null],
     ['Typical time per decision', s.medianMinutes === null ? null : `${Math.round(s.medianMinutes)} min`],
   ].filter(([, v]) => v !== null);
@@ -55,7 +55,7 @@ if (r.real.finalized === 0 && r.replay.finalized === 0) {
     <div class="fade">
       ${savedLine}
       <h1>Did the AI make you better?</h1>
-      <p class="sub">Your miss is the Brier score — how far your % was from what happened.</p>
+      <p class="sub">Your miss shows how far your % was from what happened. 0 is perfect.</p>
       ${block('Your real decisions', r.real, 'Only decisions you wrote yourself count here.')}
       ${block('Practice questions', r.replay, 'Practice uses questions that were already resolved. It is never mixed into your real numbers.', true)}
     </div>`;

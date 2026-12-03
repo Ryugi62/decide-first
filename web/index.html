@@ -23,7 +23,7 @@ const badge = (d) => {
 };
 
 const main = document.getElementById('main');
-const all = store.list();
+const all = store.list().slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 
 if (all.length === 0) {
   main.innerHTML = `
@@ -41,7 +41,7 @@ if (all.length === 0) {
     <li><a class="row" href="${nextHref(d)}">
       <div class="row-main">
         <p class="row-title">${esc(d.question)}</p>
-        <p class="row-sub">${badge(d)}${d.source === 'replay' ? '<span class="badge">Practice</span>' : ''}${esc(summaryLine(d))}${stepOf(d) === 'outcome' && d.source === 'real' ? (waiting(d) ? ` · Record on ${shortDate(d.resolveBy)}` : ` · Due ${shortDate(d.resolveBy)}`) : ''}</p>
+        <p class="row-sub">${badge(d)}${d.source === 'replay' ? '<span class="badge">Practice</span>' : ''}${waiting(d) ? `Check back on ${shortDate(d.resolveBy)}` : esc(summaryLine(d)) + (stepOf(d) === 'outcome' && d.source === 'real' ? ` · Due ${shortDate(d.resolveBy)}` : '')}</p>
       </div><span class="chev" aria-hidden="true">›</span></a></li>`;
   main.innerHTML = `
     <div class="fade">

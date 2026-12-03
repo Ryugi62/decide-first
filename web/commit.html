@@ -36,14 +36,14 @@ else {
   const f = document.getElementById('f');
   const r = document.getElementById('r');
   const p = document.getElementById('p');
-  const range = lazyRange(p, document.getElementById('pn'), document.getElementById('pw'));
   const err = document.getElementById('err');
+  const range = lazyRange(p, document.getElementById('pn'), document.getElementById('pw'), () => { err.textContent = ''; });
   f.addEventListener('input', () => { err.textContent = ''; });
   f.addEventListener('change', (e) => { if (e.target.name === 'opt') document.getElementById('plabel').innerHTML = `How sure are you that <b>${esc(d.options[Number(f.opt.value)])}</b> turns out right?`; });
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     if (f.opt.value === '') { showError(err, f.opt[0], 'Pick the option you would choose.'); return; }
-    if (!range.isSet()) { showError(err, p, 'Set how sure you are — tap or drag the slider. No default, so the number is really yours.'); return; }
+    if (!range.isSet()) { showError(err, p, 'Set how sure you are — tap the bar. There is no default, so the number is yours.'); return; }
     if (!r.value.trim()) { showError(err, r, 'Add one reason — it is what the AI will argue with.'); return; }
     const sealed = sealCommitment(d, { option: d.options[Number(f.opt.value)], probability: Number(document.getElementById('p').value) / 100, reasons: [r.value], now: nowFor(d) });
     store.put(sealed);

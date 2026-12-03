@@ -1,0 +1,22 @@
+ok   E1 empty state shows one primary action
+ok   E2 pressing next with nothing written says what is missing
+ok   E3 critique screen unreachable before sealing (redirects to commit)
+ok   E4 sealing without an option says what is missing
+ok   E4b sealing without moving the % slider asks for it (no anchored default)
+ok   E4c the % error clears as soon as a value is set
+ok   E5b challenge screen shows the overall step (Step 3 of 4 · Challenge 1 of 5)
+ok   E5 offline critic gave 5 challenges
+ok   E5c a one-word reason is refused (needs a real line)
+ok   E6b one back press from a step returns to the list, not a reviewed step (http://127.0.0.1:52720/web/index.html)
+ok   E6 after the last review → final call
+ok   E6c final % is not pre-filled from the sealed call — must be set
+ok   E6d switching the option clears the % and names the option in the question
+ok   E7 flip shown on done screen
+ok   E7b outcome asks which option turned out right, not what you did
+ok   E8 report shows real section
+ok   E8b report confirms the save and does not claim a trend from 1 decision
+ok   E9 practice decision labelled
+ok   E10 report keeps real and practice apart (1 resolved each)
+ok   E11 list shows both decisions
+ok   E15 a real outcome before its date shows Waiting, not Outcome due
+FAIL E16 the Waiting row says when to come back, not an action it cannot take yet

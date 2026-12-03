@@ -71,4 +71,4 @@ Toss design principles: one action per screen, plain words, primary button botto
 9. Colour — white background, one brand blue (#1b64da for text/buttons, 5.4:1 on white), red #d22030 / green #027a4a for state; all text ≥ 4.5:1; visible 2px blue focus ring.
 10. No external dependencies — no web fonts or CDN; loading uses a skeleton; saving shows "✓ Saved".
 Behaviour: no anchored default for any % (slider shows "?%" until touched; switching the option clears it); step transitions replace history so one Back returns to the list; challenge reasons ≥ 8 characters; real outcomes before their date show "Waiting".
-Verified by `python3 tests/e2e/web_flow.py` (E1–E15) and 3 independent Toss-style UX reviews (0 blockers, average ≥ 85).
+Verified by `python3 tests/e2e/web_flow.py` (E1–E17) and 3 independent Toss-style UX reviews (0 blockers, average ≥ 85).

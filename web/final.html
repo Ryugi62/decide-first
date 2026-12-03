@@ -44,14 +44,14 @@ else {
   const f = document.getElementById('f');
   const p = document.getElementById('p');
   const err = document.getElementById('err');
-  const range = lazyRange(p, document.getElementById('pn'), document.getElementById('pw'));
+  const range = lazyRange(p, document.getElementById('pn'), document.getElementById('pw'), () => { err.textContent = ''; });
   const name = () => document.getElementById('plabel').innerHTML = `How sure are you that <b>${esc(d.options[Number(f.opt.value)])}</b> turns out right?`;
   name();
   f.addEventListener('change', (e) => { err.textContent = ''; if (e.target.name === 'opt') { range.reset(); name(); } });
   p.addEventListener('input', () => { err.textContent = ''; });
   f.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!range.isSet()) { showError(err, p, `Set how sure you are that ${d.options[Number(f.opt.value)]} turns out right — tap or drag the slider.`); return; }
+    if (!range.isSet()) { showError(err, p, `Set how sure you are that ${d.options[Number(f.opt.value)]} turns out right — tap the bar.`); return; }
     const done = finalize(d, { option: d.options[Number(f.opt.value)], probability: Number(p.value) / 100, now: nowFor(d) });
     store.put(done);
     location.replace(`done.html?id=${encodeURIComponent(done.id)}`);

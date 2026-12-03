@@ -59,14 +59,15 @@ export function showError(err, field, text) {
 export const shortDate = (iso) => new Date(`${String(iso).slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 // A % slider with no anchored default: grey and "?%" until the person taps, drags or uses the keys.
-export function lazyRange(input, out, word) {
+export function lazyRange(input, out, word, onSet) {
   let set = false;
   const paint = () => {
+    input.style.setProperty('--fill', `${((Number(input.value) - 1) / 98) * 100}%`);
     input.classList.toggle('unset', !set); out.classList.toggle('unset', !set);
     out.textContent = set ? `${input.value}%` : '?%';
-    if (word) word.textContent = set ? sureWord(Number(input.value)) : 'Not set — tap or drag the slider';
+    if (word) word.textContent = set ? sureWord(Number(input.value)) : 'Not set — tap the bar';
   };
-  const touch = () => { set = true; paint(); };
+  const touch = () => { set = true; paint(); if (onSet) onSet(); };
   input.addEventListener('input', touch); input.addEventListener('change', touch); input.addEventListener('pointerdown', touch);
   input.addEventListener('keydown', (e) => { if (/^(Arrow|Home|End|Page)/.test(e.key)) touch(); });
   paint();
