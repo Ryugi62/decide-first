@@ -31,8 +31,9 @@ else {
       <label class="field"><span class="label">Your main reason</span>
         <textarea class="input" id="r" rows="2" placeholder="e.g. a number you already checked"></textarea></label>
       <p class="error" id="err" role="alert"></p>
+      <p class="lock-note"><img src="${emoji('1F512')}" alt="" width="24" height="24">Sealed calls can't be edited. The AI never sees your %.</p>
     </form>`;
-  setCta(`<p class="cta-note"><img src="${emoji('1F512')}" alt="" width="24" height="24">Sealed calls can't be edited. The AI never sees your %.</p><button class="btn primary" id="go" form="f" type="submit">Seal my call and open the AI</button>`);
+  setCta(`<button class="btn primary" id="go" form="f" type="submit">Seal my call and open the AI</button>`);
   const f = document.getElementById('f');
   const r = document.getElementById('r');
   const p = document.getElementById('p');

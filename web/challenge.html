@@ -42,7 +42,7 @@ function render(i) {
       <p class="meta">Your sealed call: <b>${esc(d.commitment.option)}</b> at ${pct(d.commitment.probability)} · from ${esc(criticLabel(d.critique.critic))}${failed ? ` · ${failed} AI call${failed > 1 ? 's' : ''} failed, fell back` : ''}</p>
       <p class="label q">Does this change your thinking?</p>
       <div class="choices" role="radiogroup" aria-label="Your verdict">
-        <label class="choice"><input type="radio" name="v" value="accept"><span>Yes, it's a fair point<small>Say what it changes, in one line</small></span></label>
+        <label class="choice"><input type="radio" name="v" value="accept"><span>Yes, it's a fair point<small>It will weigh on my final call</small></span></label>
         <label class="choice"><input type="radio" name="v" value="reject"><span>No, I've covered this<small>Say how, in one line</small></span></label>
       </div>
       <label class="field"><span class="label">One line on why</span>

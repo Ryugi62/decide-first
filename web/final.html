@@ -32,12 +32,12 @@ else {
       ${acc.length ? `<span class="label">What you found fair</span><ul class="fair">${acc.map((c) => `<li>${esc(c.reason)}</li>`).join('')}</ul>` : ''}
       <h2>What do you decide now?</h2>
       <div class="choices" role="radiogroup" aria-label="Final call">
-        ${d.options.map((o, i) => `<label class="choice"><input type="radio" name="opt" value="${i}" ${o === d.commitment.option ? 'checked' : ''}><span>${esc(o)}${o === d.commitment.option ? '<small>Same as your sealed call</small>' : '<small>Change your call</small>'}</span></label>`).join('')}
+        ${d.options.map((o, i) => `<label class="choice"><input type="radio" name="opt" value="${i}" ${o === d.commitment.option ? 'checked' : ''}><span>${esc(o)}${o === d.commitment.option ? '<small>Same as your sealed call</small>' : '<small>Different from your sealed call</small>'}</span></label>`).join('')}
       </div>
       <label class="field"><span class="label" id="plabel"></span>
+        <span class="hint">Set it fresh — your sealed ${pct(d.commitment.probability)} was for ${esc(d.commitment.option)}.</span>
         <div class="prob"><span class="prob-num" id="pn"></span><span class="prob-word" id="pw"></span></div>
         <input type="range" id="p" min="1" max="99" value="50" aria-labelledby="plabel"></label>
-      <p class="hint">Set it fresh — your sealed ${pct(d.commitment.probability)} was for ${esc(d.commitment.option)}.</p>
       <p class="error" id="err" role="alert"></p>
     </form>`;
   setCta('<button class="btn primary" form="f" type="submit">Save my final call</button>');

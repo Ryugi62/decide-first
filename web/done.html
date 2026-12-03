@@ -24,6 +24,7 @@ else {
     <div class="hero fade">
       <img src="${emoji(practice ? '1F4CA' : '1F4C5')}" alt="" width="96" height="96">
       <h1>${flip ? 'You changed your call' : 'You kept your call'}</h1>
+      <p class="change-line">Sealed ${esc(d.commitment.option)} at ${pct(d.commitment.probability)} → final ${esc(d.final.option)} at ${pct(d.final.probability)}</p>
       <p class="sub"><b>${esc(d.final.option)}</b> at ${pct(d.final.probability)} — took ${mins} min.<br>
       ${practice ? 'This question already has an answer. See how you did.' : `Come back on ${fmtDate(d.resolveBy)} and record what happened. That's when we learn if the AI helped.`}</p>
     </div>`;

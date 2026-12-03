@@ -32,19 +32,21 @@ else if (d.source === 'replay') {
     location.replace(`report.html?saved=${encodeURIComponent(d.id)}`);
   });
 } else {
+  const early = new Date().toISOString().slice(0, 10) < String(d.resolveBy).slice(0, 10);
   document.getElementById('main').innerHTML = `
     <form id="f" class="fade" novalidate>
       <p class="step">Outcome</p>
       <h1>${esc(d.question)}</h1>
       <p class="context">You sealed <b>${esc(d.commitment.option)}</b> at ${pct(d.commitment.probability)} → final <b>${esc(d.final.option)}</b> at ${pct(d.final.probability)}</p>
-      ${new Date().toISOString().slice(0, 10) < String(d.resolveBy).slice(0, 10) ? `<p class="notice-line">Due ${shortDate(d.resolveBy)}. Record it only if you already know.</p>` : ''}
-      <p class="sub">Which option turned out to be the better call — not the one you did?</p>
+      ${early ? `<p class="notice-line">Due ${shortDate(d.resolveBy)}. Record it only if you already know.</p>` : ''}
+      <p class="label q">Which option turned out right?</p>
+      <p class="hint q-hint">Go by what happened, not by what you chose.</p>
       <div class="choices" role="radiogroup" aria-label="Which option turned out right">
         ${d.options.map((o, i) => `<label class="choice"><input type="radio" name="h" value="${i}">${esc(o)}</label>`).join('')}
       </div>
       <p class="error" id="err" role="alert"></p>
     </form>`;
-  setCta('<button class="btn primary" id="go" form="f" type="submit">Save and see my score</button>');
+  setCta(`<button class="btn primary" id="go" form="f" type="submit">${early ? 'Record it early' : 'Save and see my score'}</button>`);
   const f = document.getElementById('f');
   f.addEventListener('change', () => { document.getElementById('err').textContent = ''; });
   f.addEventListener('submit', (e) => {
