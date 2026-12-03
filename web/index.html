@@ -50,8 +50,8 @@ if (all.length === 0) {
       ${open.length ? `<h2>In progress · ${open.length}</h2><ul class="list">${open.map(row).join('')}</ul>` : ''}
       ${done.length ? `<h2>Resolved · ${done.length}</h2><ul class="list">${done.map(row).join('')}</ul>` : ''}
       <div class="section">
-        <a class="linkrow" href="report.html"><span>See if the AI made you better</span><span aria-hidden="true">›</span></a>
-        <a class="linkrow" href="practice.html"><span>Practice on a past question</span><span aria-hidden="true">›</span></a>
+        <a class="linkrow" href="report.html"><span>See if the AI made you better</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="linkrow" href="practice.html"><span>Practice on a past question</span><span class="chev" aria-hidden="true">›</span></a>
       </div>
     </div>`;
   setCta('<a class="btn primary" href="new.html">Write a new decision</a>');

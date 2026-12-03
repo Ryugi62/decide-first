@@ -45,7 +45,7 @@ test('UI4 replayNow keeps real elapsed minutes on the replay timeline (time-per-
 });
 
 test('UI5 summaryLine labels replay and never shows a probability before the outcome step', () => {
-  assert.match(summaryLine(base()), /Write your call/);
+  assert.match(summaryLine(base()), /AI locked until you write it/);
   assert.match(summaryLine(critiqued()), /2 challenges to review/);
 });
 

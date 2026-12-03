@@ -29,13 +29,13 @@ export function nextHref(d) {
 
 export function summaryLine(d) {
   switch (stepOf(d)) {
-    case 'commit': return 'Write your call — the AI is locked';
+    case 'commit': return 'AI locked until you write it';
     case 'critique': return 'Call sealed — open the critique';
     case 'challenge': {
       const left = d.critique.challenges.filter((c) => c.verdict === null).length;
       return `${left} challenge${left === 1 ? '' : 's'} to review`;
     }
-    case 'final': return 'Make your final call';
+    case 'final': return 'Challenges done — decide now';
     case 'outcome': return d.source === 'replay' ? 'Reveal what happened' : 'Record what happened';
     default: return d.outcome.happened === d.final.option ? 'Resolved — your final call was right' : 'Resolved — your final call was wrong';
   }
