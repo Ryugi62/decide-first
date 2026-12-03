@@ -2,7 +2,7 @@
 // Order: each free-tier provider (one retry on 429 / 5xx / timeout) → offline critic (cost 0).
 import { attachCritique, DomainError } from '../domain/decision.js';
 
-const RETRYABLE = (e) => e && (e.status === 429 || e.status >= 500 || e.code === 'TIMEOUT');
+export const RETRYABLE = (e) => e && (e.status === 429 || e.status >= 500 || e.code === 'TIMEOUT');
 
 export async function requestCritique(d, { critics = [], fallback, clock, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), retries = 1, backoffMs = 1500 }) {
   if (d.commitment === null) throw new DomainError('COMMITMENT_REQUIRED');

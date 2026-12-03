@@ -51,3 +51,32 @@ test('use case asks one critic under all 4 frames and attaches stability', async
   assert.equal(out.critique.stability.verdict, 'stable');
   assert.equal(out.critique.challenges.length >= 1, true);
 });
+
+test('AC12: a frame that times out once is retried once (free-tier timeout measured 12/04), so the verdict is not insufficient', async () => {
+  const d = sealCommitment(
+    createDecision({ id: 'd', question: 'Raise prices 20%?', options: ['raise', 'keep'], resolveBy: '2026-12-09', source: 'real', now: '2026-12-04T10:00:00Z' }),
+    { option: 'raise', probability: 0.55, reasons: ['competitors charge more'], now: '2026-12-04T10:01:00Z' },
+  );
+  let neutralCalls = 0;
+  const critic = { name: 'fake', critique: async (_d, frame) => {
+    if (frame.id === FRAMES[0].id && neutralCalls++ === 0) throw Object.assign(new Error('fake timeout'), { code: 'TIMEOUT' });
+    return ['Annual customers churn after the price change', `${frame.id} specific worry here`];
+  } };
+  const out = await requestStableCritique(d, { critic, fallback: offlineCritic, clock: () => '2026-12-04T10:02:00Z', sleep: async () => {} });
+  assert.equal(neutralCalls, 2);
+  assert.equal(out.critique.critic, 'fake');
+  assert.equal(out.critique.stability.verdict, 'stable');
+  assert.equal(out.critique.attempts.filter((a) => !a.ok).length, 1);
+});
+
+test('AC12: a non-retryable error (401) is not retried', async () => {
+  const d = sealCommitment(
+    createDecision({ id: 'd', question: 'Raise prices 20%?', options: ['raise', 'keep'], resolveBy: '2026-12-09', source: 'real', now: '2026-12-04T10:00:00Z' }),
+    { option: 'raise', probability: 0.55, reasons: ['competitors charge more'], now: '2026-12-04T10:01:00Z' },
+  );
+  let calls = 0;
+  const critic = { name: 'fake', critique: async () => { calls++; throw Object.assign(new Error('bad key'), { status: 401 }); } };
+  const out = await requestStableCritique(d, { critic, fallback: offlineCritic, clock: () => '2026-12-04T10:02:00Z', sleep: async () => {} });
+  assert.equal(calls, 4);
+  assert.equal(out.critique.critic, 'offline');
+});

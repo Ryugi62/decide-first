@@ -1,0 +1,34 @@
+✔ there are exactly 4 frames (0.654875ms)
+✔ challenge raised in >=3 of 4 frames is stable (0.436ms)
+✔ no shared challenge across frames → unstable, no conclusion (0.322292ms)
+✔ fewer than 4 answered frames → insufficient (0.047666ms)
+✔ use case asks one critic under all 4 frames and attaches stability (0.344958ms)
+✖ AC12: a frame that times out once is retried once (free-tier timeout measured 12/04), so the verdict is not insufficient (0.465709ms)
+✔ AC12: a non-retryable error (401) is not retried (0.375041ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.093333
+
+✖ failing tests:
+
+test at tests/stability.test.js:55:1
+✖ AC12: a frame that times out once is retried once (free-tier timeout measured 12/04), so the verdict is not insufficient (0.465709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/ryugi62/dev/decide-first/tests/stability.test.js:66:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
