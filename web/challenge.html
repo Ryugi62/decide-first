@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide First — review a challenge</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="index.html">‹ Decisions</a></div></header>
+<main id="main"></main>
+<script type="module">
+import { store, param, esc, setCta, showError, nowFor, notFound, critics, fallback, criticLabel, pct } from './app.js';
+import { reviewChallenge } from '../src/domain/decision.js';
+import { nextHref, stepOf } from '../src/application/flow.js';
+import { requestCritique } from '../src/application/requestCritique.js';
+
+const main = document.getElementById('main');
+let d = store.get(param('id'));
+
+async function openCritique() {
+  main.innerHTML = `
+    <p class="step">Step 3 of 4</p>
+    <h1>The AI is looking for holes in your call…</h1>
+    <p class="sub">It never sees your %. It only argues against “${esc(d.commitment.option)}”.</p>
+    <div class="skel"></div><div class="skel w80"></div><div class="skel w60"></div>`;
+  setCta('<button class="btn primary" disabled>Finding the strongest objections…</button>');
+  d = await requestCritique(d, { critics: critics(), fallback, clock: () => nowFor(d) });
+  store.put(d);
+  location.replace(nextHref(d));
+}
+
+function render(i) {
+  const cs = d.critique.challenges;
+  const c = cs[i];
+  const last = cs.findIndex((x, k) => k > i && x.verdict === null) === -1;
+  const failed = d.critique.attempts.filter((a) => !a.ok).length;
+  main.innerHTML = `
+    <form id="f" class="fade" novalidate autocomplete="off">
+      <div class="progress" aria-hidden="true"><span style="width:${((i + 1) / cs.length) * 100}%"></span></div>
+      <p class="step">Step 3 of 4 · Challenge ${i + 1} of ${cs.length}</p>
+      <p class="challenge">${esc(c.text)}</p>
+      <p class="meta">Your sealed call: <b>${esc(d.commitment.option)}</b> at ${pct(d.commitment.probability)} · from ${esc(criticLabel(d.critique.critic))}${failed ? ` · ${failed} AI call${failed > 1 ? 's' : ''} failed, fell back` : ''}</p>
+      <h2>Does this change your thinking?</h2>
+      <div class="choices" role="radiogroup" aria-label="Your verdict">
+        <label class="choice"><input type="radio" name="v" value="accept"><span>Yes, it's a fair point<small>I'll weigh it in my final call</small></span></label>
+        <label class="choice"><input type="radio" name="v" value="reject"><span>No, I've covered this<small>Say how, in one line</small></span></label>
+      </div>
+      <label class="field"><span class="label">One line on why</span>
+        <input class="input" id="r" placeholder="e.g. what you checked, or what you'll change" autocomplete="off"></label>
+      <p class="error" id="err" role="alert"></p>
+    </form>`;
+  setCta(`<button class="btn primary" id="go" form="f" type="submit">${last ? 'Done — make my final call' : 'Next challenge'}</button>`);
+  const f = document.getElementById('f');
+  const r = document.getElementById('r');
+  const err = document.getElementById('err');
+  f.addEventListener('input', () => { err.textContent = ''; });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!f.v.value) { showError(err, f.v[0], 'Choose yes or no first.'); return; }
+    if (r.value.trim().length < 8) { showError(err, r, 'Write a real line on why — at least 8 characters. It goes into your report.'); return; }
+    d = reviewChallenge(d, { index: i, verdict: f.v.value, reason: r.value });
+    store.put(d);
+    location.replace(nextHref(d));
+  });
+}
+
+if (!d) notFound();
+else {
+  const step = stepOf(d);
+  if (step === 'commit' || step === 'final' || step === 'outcome' || step === 'resolved') location.replace(nextHref(d));
+  else if (step === 'critique') openCritique();
+  else {
+    const want = Number(param('i'));
+    const open = d.critique.challenges.findIndex((c) => c.verdict === null);
+    // A reviewed challenge is final: keep the address and the screen in step by moving to the next open one.
+    if (param('i') !== null && want !== open && !(d.critique.challenges[want] && d.critique.challenges[want].verdict === null)) location.replace(nextHref(d));
+    else render(Number.isInteger(want) && d.critique.challenges[want] && d.critique.challenges[want].verdict === null ? want : open);
+  }
+}
+</script>
+</body>
+</html>

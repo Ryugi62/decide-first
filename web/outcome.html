@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide First — what happened</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="index.html">‹ Decisions</a></div></header>
+<main id="main"></main>
+<script type="module">
+import { store, param, esc, setCta, showError, nowFor, notFound, pct } from './app.js';
+import { resolveOutcome } from '../src/domain/decision.js';
+import { nextHref, stepOf } from '../src/application/flow.js';
+
+const d = store.get(param('id'));
+if (!d) notFound();
+else if (stepOf(d) !== 'outcome') location.replace(nextHref(d));
+else if (d.source === 'replay') {
+  const right = d.replay.happened === d.final.option;
+  document.getElementById('main').innerHTML = `
+    <div class="fade">
+      <p class="step">Practice · already resolved</p>
+      <h1>${esc(d.question)}</h1>
+      <p class="sub">What happened: <b>${esc(d.replay.happened)}</b></p>
+      <p class="verdict ${right ? 'good' : 'bad'}">Your final call (${esc(d.final.option)}, ${pct(d.final.probability)}) was ${right ? 'right' : 'wrong'}.</p>
+      <p class="caption">Source: ${esc(d.replay.citation)}</p>
+    </div>`;
+  setCta('<button class="btn primary" id="go">Save and see my score</button>');
+  document.getElementById('go').addEventListener('click', () => {
+    store.put(resolveOutcome(d, { happened: d.replay.happened, now: nowFor(d) }));
+    location.replace(`report.html?saved=${encodeURIComponent(d.id)}`);
+  });
+} else {
+  document.getElementById('main').innerHTML = `
+    <form id="f" class="fade" novalidate>
+      <p class="step">Outcome</p>
+      <h1>${esc(d.question)}</h1>
+      <p class="context">You sealed <b>${esc(d.commitment.option)}</b> at ${pct(d.commitment.probability)} → final <b>${esc(d.final.option)}</b> at ${pct(d.final.probability)}</p>
+      <p class="sub">Looking back, which option turned out to be the right call? Not what you ended up doing — which one was better. Be honest: this is how you find out whether the AI made you better.</p>
+      <div class="choices" role="radiogroup" aria-label="Which option turned out right">
+        ${d.options.map((o, i) => `<label class="choice"><input type="radio" name="h" value="${i}">${esc(o)}</label>`).join('')}
+      </div>
+      <p class="error" id="err" role="alert"></p>
+    </form>`;
+  setCta('<button class="btn primary" id="go" form="f" type="submit">Save and see my score</button>');
+  const f = document.getElementById('f');
+  f.addEventListener('change', () => { document.getElementById('err').textContent = ''; });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (f.h.value === '') { showError(document.getElementById('err'), f.h[0], 'Pick the option that turned out right.'); return; }
+    store.put(resolveOutcome(d, { happened: d.options[Number(f.h.value)], now: nowFor(d) }));
+    location.replace(`report.html?saved=${encodeURIComponent(d.id)}`);
+  });
+}
+</script>
+</body>
+</html>

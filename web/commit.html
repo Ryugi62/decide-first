@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide First — your call</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="index.html">‹ Decisions</a></div></header>
+<main id="main"></main>
+<script type="module">
+import { store, param, esc, emoji, setCta, lazyRange, showError, nowFor, notFound } from './app.js';
+import { sealCommitment } from '../src/domain/decision.js';
+import { nextHref } from '../src/application/flow.js';
+
+const d = store.get(param('id'));
+if (!d) notFound();
+else if (d.commitment) location.replace(nextHref(d));
+else {
+  document.getElementById('main').innerHTML = `
+    <form id="f" class="fade" novalidate>
+      <p class="step">Step 2 of 4 · ${d.source === 'replay' ? 'Practice' : 'Before the AI'}</p>
+      <h1>${esc(d.question)}</h1>
+      <p class="sub">What would you decide right now, on your own?</p>
+      <div class="choices" role="radiogroup" aria-label="Your call">
+        ${d.options.map((o, i) => `<label class="choice"><input type="radio" name="opt" value="${i}">${esc(o)}</label>`).join('')}
+      </div>
+      <label class="field"><span class="label" id="plabel">How sure are you that your pick turns out right?</span>
+        <div class="prob"><span class="prob-num" id="pn"></span><span class="prob-word" id="pw"></span></div>
+        <input type="range" id="p" min="1" max="99" value="50" aria-labelledby="plabel"></label>
+      <label class="field"><span class="label">Your main reason</span>
+        <textarea class="input" id="r" rows="2" placeholder="e.g. a number you already checked"></textarea></label>
+      <p class="error" id="err" role="alert"></p>
+    </form>`;
+  setCta(`<p class="cta-note"><img src="${emoji('1F512')}" alt="" width="24" height="24">Sealed calls can't be edited. The AI never sees your %.</p><button class="btn primary" id="go" form="f" type="submit">Seal my call and open the AI</button>`);
+  const f = document.getElementById('f');
+  const r = document.getElementById('r');
+  const p = document.getElementById('p');
+  const range = lazyRange(p, document.getElementById('pn'), document.getElementById('pw'));
+  const err = document.getElementById('err');
+  f.addEventListener('input', () => { err.textContent = ''; });
+  f.addEventListener('change', (e) => { if (e.target.name === 'opt') document.getElementById('plabel').innerHTML = `How sure are you that <b>${esc(d.options[Number(f.opt.value)])}</b> turns out right?`; });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (f.opt.value === '') { showError(err, f.opt[0], 'Pick the option you would choose.'); return; }
+    if (!range.isSet()) { showError(err, p, 'Set how sure you are — tap or drag the slider. No default, so the number is really yours.'); return; }
+    if (!r.value.trim()) { showError(err, r, 'Add one reason — it is what the AI will argue with.'); return; }
+    const sealed = sealCommitment(d, { option: d.options[Number(f.opt.value)], probability: Number(document.getElementById('p').value) / 100, reasons: [r.value], now: nowFor(d) });
+    store.put(sealed);
+    location.replace(nextHref(sealed));
+  });
+}
+</script>
+</body>
+</html>

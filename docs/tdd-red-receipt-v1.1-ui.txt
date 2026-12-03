@@ -1,0 +1,6 @@
+RED 2026-12-04 03:05 — e2e before the v1.1 review fixes (stops at first FAIL)
+ok   E1 empty state shows one primary action
+ok   E2 pressing next with nothing written says what is missing
+ok   E3 critique screen unreachable before sealing (redirects to commit)
+ok   E4 sealing without an option says what is missing
+FAIL E4b sealing without moving the % slider asks for it (no anchored default)

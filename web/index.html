@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide First — your decisions</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="index.html">Decide First</a><a href="settings.html">AI settings</a></div></header>
+<main id="main"></main>
+<script type="module">
+import { store, emoji, esc, setCta, shortDate } from './app.js';
+import { nextHref, summaryLine, stepOf } from '../src/application/flow.js';
+
+const STAGE = { commit: 'Your call', critique: 'AI critique', challenge: 'Challenges', final: 'Final call', outcome: 'Outcome due' };
+const today = new Date().toISOString().slice(0, 10);
+const waiting = (d) => stepOf(d) === 'outcome' && d.source === 'real' && today < String(d.resolveBy).slice(0, 10);
+const badge = (d) => {
+  const st = stepOf(d);
+  if (waiting(d)) return '<span class="badge">Waiting</span>';
+  if (st !== 'resolved') return `<span class="badge blue">${STAGE[st]}</span>`;
+  return d.outcome.happened === d.final.option ? '<span class="badge green">Right</span>' : '<span class="badge red">Wrong</span>';
+};
+
+const main = document.getElementById('main');
+const all = store.list();
+
+if (all.length === 0) {
+  main.innerHTML = `
+    <div class="hero fade">
+      <img src="${emoji('1F512')}" alt="" width="96" height="96">
+      <h1>Make your call first.<br>Then let the AI argue.</h1>
+      <p class="sub">Write what you'd decide and how sure you are. Only then does the AI open — and it argues against you, never for you.</p>
+    </div>`;
+  setCta(`<a class="btn primary" href="new.html">Write my first decision</a>
+          <a class="btn text" href="practice.html">Practice on a past question</a>`);
+} else {
+  const open = all.filter((d) => stepOf(d) !== 'resolved');
+  const done = all.filter((d) => stepOf(d) === 'resolved');
+  const row = (d) => `
+    <li><a class="row" href="${nextHref(d)}">
+      <div class="row-main">
+        <p class="row-title">${esc(d.question)}</p>
+        <p class="row-sub">${badge(d)}${d.source === 'replay' ? '<span class="badge">Practice</span>' : ''}${esc(summaryLine(d))}${stepOf(d) === 'outcome' && d.source === 'real' ? (waiting(d) ? ` · Record on ${shortDate(d.resolveBy)}` : ` · Due ${shortDate(d.resolveBy)}`) : ''}</p>
+      </div><span class="chev" aria-hidden="true">›</span></a></li>`;
+  main.innerHTML = `
+    <div class="fade">
+      <h1>Your decisions</h1>
+      <p class="sub">The AI stays locked until you've written your own call.</p>
+      ${open.length ? `<h2>In progress · ${open.length}</h2><ul class="list">${open.map(row).join('')}</ul>` : ''}
+      ${done.length ? `<h2>Resolved · ${done.length}</h2><ul class="list">${done.map(row).join('')}</ul>` : ''}
+      <div class="section">
+        <a class="linkrow" href="report.html"><span>See if the AI made you better</span><span aria-hidden="true">›</span></a>
+        <a class="linkrow" href="practice.html"><span>Practice on a past question</span><span aria-hidden="true">›</span></a>
+      </div>
+    </div>`;
+  setCta('<a class="btn primary" href="new.html">Write a new decision</a>');
+}
+</script>
+</body>
+</html>

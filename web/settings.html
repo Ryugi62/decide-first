@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide First — AI settings</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="index.html">‹ Decisions</a></div></header>
+<main>
+  <form id="f" class="fade" novalidate>
+    <h1>Which AI argues with you?</h1>
+    <p class="sub" id="now"></p>
+    <p class="caption">Without a key, a fixed offline checklist challenges you (premortem, base rate, disconfirming evidence, opportunity cost, reversibility). It costs nothing and never leaves your browser.</p>
+    <h2>Optional: a free-tier model</h2>
+    <div class="choices" role="radiogroup" aria-label="Provider">
+      <label class="choice"><input type="radio" name="p" value="groq"><span>Groq<small>llama-3.1-8b-instant · free tier</small></span></label>
+      <label class="choice"><input type="radio" name="p" value="openrouter"><span>OpenRouter<small>a “:free” model</small></span></label>
+      <label class="choice"><input type="radio" name="p" value="ollama"><span>Ollama on this computer<small>no key, no cost</small></span></label>
+      <label class="choice"><input type="radio" name="p" value="custom"><span>Another OpenAI-compatible model<small>enter the address yourself</small></span></label>
+    </div>
+    <div id="fields" class="hidden">
+    <label class="field"><span class="label">Address</span><input class="input" id="url" autocomplete="off" placeholder="https://…/v1"></label>
+    <label class="field"><span class="label">Model</span><input class="input" id="model" autocomplete="off"></label>
+    <label class="field" id="keyrow"><span class="label" id="keylabel">Key</span><input class="input" id="key" type="password" autocomplete="off"></label>
+    </div>
+    <p class="hint">Saved only in this browser. If the model is busy or fails, the app retries once and then uses the offline checklist.</p>
+    <p class="error" id="msg" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<div class="cta"><div class="cta-in">
+  <button class="btn primary" id="save" form="f" type="submit">Save and use this model</button>
+  <button class="btn text" id="off" type="button">Use the offline checklist only</button>
+</div></div>
+<script type="module">
+import { store, showError } from './app.js';
+
+const PRESET = {
+  groq: { name: 'groq', label: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.1-8b-instant', needsKey: true },
+  openrouter: { name: 'openrouter', label: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', model: 'meta-llama/llama-3.3-70b-instruct:free', needsKey: true },
+  ollama: { name: 'ollama', label: 'Ollama', baseUrl: 'http://localhost:11434/v1', model: 'llama3.1', needsKey: false },
+  custom: { name: 'custom', label: 'this model', baseUrl: '', model: '', needsKey: false },
+};
+const say = (text, ok, field) => { $('msg').className = ok ? 'hint ok' : 'error'; if (!text) { $('msg').textContent = ''; return; } showError($('msg'), field || null, text); };
+const showFields = (p) => {
+  $('fields').classList.toggle('hidden', !p);
+  if (!p) return;
+  $('keyrow').classList.toggle('hidden', p === 'ollama');
+  $('keylabel').textContent = PRESET[p] && PRESET[p].needsKey ? `${PRESET[p].label} key (required)` : 'Key (optional)';
+};
+const $ = (id) => document.getElementById(id);
+const f = $('f');
+const s = store.settings();
+const paintNow = () => { const c = store.settings(); $('now').textContent = c.baseUrl ? `Now: ${c.name || 'custom'} · ${c.model}` : 'Now: the offline checklist (no AI call, free).'; };
+$('url').value = s.baseUrl || ''; $('model').value = s.model || ''; $('key').value = s.apiKey || '';
+if (s.baseUrl) f.p.value = PRESET[s.name] ? s.name : 'custom';
+showFields(f.p.value);
+paintNow();
+f.addEventListener('change', (e) => {
+  if (e.target.name !== 'p') return;
+  const p = PRESET[e.target.value];
+  $('url').value = p.baseUrl; $('model').value = p.model;
+  say('', true);
+  showFields(e.target.value);
+});
+f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const p = PRESET[f.p.value];
+  if (!p) { say('Pick a model above, or tap “Use the offline checklist only”.', false, f.p[0]); return; }
+  if (!$('url').value.trim() || !$('model').value.trim()) { say('Fill in the address and the model name.', false, $(!$('url').value.trim() ? 'url' : 'model')); return; }
+  if (p.needsKey && !$('key').value.trim()) { say(`Add your ${p.label} key to use this model. Without it, every call fails and you get the offline checklist.`, false, $('key')); return; }
+  store.setSettings({ name: p.name, baseUrl: $('url').value.trim(), model: $('model').value.trim(), apiKey: $('key').value.trim() });
+  say('✓ Saved. Your next critique will use this model.', true);
+  paintNow();
+});
+$('off').addEventListener('click', () => {
+  store.setSettings({});
+  $('url').value = ''; $('model').value = ''; $('key').value = '';
+  f.querySelectorAll('input[name=p]').forEach((x) => { x.checked = false; });
+  showFields('');
+  say('✓ Saved. The offline checklist will challenge you.', true);
+  paintNow();
+});
+</script>
+</body>
+</html>

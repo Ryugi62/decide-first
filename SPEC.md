@@ -58,5 +58,17 @@ gathering the strongest counter-arguments, recording the call, and reviewing it 
 - No model training, no paid API, no account system in v0.
 - No claim of measured time savings until measured with real users (Time-Saved Report will separate measured vs estimated).
 
-## UI acceptance criteria
-(v1 — screen work starts after the core; Toss design principles: one action per screen, plain words, primary button bottom, contrast ≥ 4.5:1, 390px and 1280px captures reviewed.)
+## UI 수용기준 (UI acceptance criteria)
+Toss design principles: one action per screen, plain words, primary button bottom, contrast ≥ 4.5:1, 390px and 1280px captures reviewed. 주 화면: mobile (390).
+1. Mobile first — 390px: no horizontal scroll, nothing clipped; 1280px renders the same column; viewport meta on every page, zoom never blocked.
+2. One question per screen — the flow is 4 steps (write → seal → challenges one at a time → final), one primary button each.
+3. Type — body 16–17px, captions 14px, titles ≥ 26px bold, line height ≥ 1.5, nothing under 12px.
+4. Spacing — 4px grid only (checked by `ux_review.py ds`, 0 off-scale), side margin 24px, sections ≥ 24px apart.
+5. Bottom CTA — one fixed full-width primary button ≥ 56px; every target ≥ 44px; page bottom padding 240px so nothing hides under it.
+6. Number first — the report leads with one big number ("Your miss: before → after"); the verdict line sits under it.
+7. Evidence stays quiet — no tables on first view; method notes are one caption line.
+8. Microcopy — plain, active; every error says cause + fix in one line and appears directly under the field it is about.
+9. Colour — white background, one brand blue (#1b64da for text/buttons, 5.4:1 on white), red #d22030 / green #027a4a for state; all text ≥ 4.5:1; visible 2px blue focus ring.
+10. No external dependencies — no web fonts or CDN; loading uses a skeleton; saving shows "✓ Saved".
+Behaviour: no anchored default for any % (slider shows "?%" until touched; switching the option clears it); step transitions replace history so one Back returns to the list; challenge reasons ≥ 8 characters; real outcomes before their date show "Waiting".
+Verified by `python3 tests/e2e/web_flow.py` (E1–E15) and 3 independent Toss-style UX reviews (0 blockers, average ≥ 85).

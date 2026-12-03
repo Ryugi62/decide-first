@@ -1,0 +1,9 @@
+RED 2026-12-04 02:47 KST recorded after the fact — the run below was tests/flow.test.js before src/application/flow.js and src/adapters/localStore.js existed (ERR_MODULE_NOT_FOUND):
+ℹ todo 0
+ℹ duration_ms 34.309584
+
+✖ failing tests:
+
+test at tests/flow.test.js:1:1
+✖ tests/flow.test.js (30.940583ms)
+  'test failed'

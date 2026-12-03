@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide First — did the AI help?</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="index.html">‹ Decisions</a></div></header>
+<main id="main"></main>
+<script type="module">
+import { store, emoji, setCta, param, esc } from './app.js';
+import { buildReport } from '../src/domain/calibration.js';
+
+const ENOUGH = 10;
+const r = buildReport(store.list());
+const saved = store.get(param('saved'));
+const savedLine = saved && saved.outcome
+  ? `<p class="notice-line ok">✓ Saved. Your final call (${esc(saved.final.option)}) was ${saved.outcome.happened === saved.final.option ? 'right' : 'wrong'}.</p>` : '';
+const n2 = (x) => (x === null ? '—' : x.toFixed(2));
+const pc = (x) => (x === null ? '—' : `${Math.round(x * 100)}%`);
+
+function block(title, s, note, practice) {
+  if (s.finalized === 0) return `<h2>${title}</h2><p class="caption">Nothing here yet.${practice ? ' <a class="inline" href="practice.html">Practice on a past question</a>' : ''}</p>`;
+  const delta = s.critiqueDelta;
+  const head = delta === null
+    ? `<p class="verdict">Record one outcome to see your score.</p><p class="caption">${s.unresolved} call${s.unresolved === 1 ? '' : 's'} waiting for what happened.</p>`
+    : `<p class="hero-num ${delta > 0.001 ? 'good' : delta < -0.001 ? 'bad' : ''}">Your miss: ${n2(s.brierCommitted)} → ${n2(s.brierFinal)}</p>
+       <p class="caption">Before the AI → after it. 0 is perfect, 0.25 is a coin flip. Lower is better.</p>
+       ${s.resolved < ENOUGH
+         ? `<p class="verdict">Too early to tell: ${s.resolved} resolved. ${ENOUGH - s.resolved} more and this becomes reliable.</p>`
+         : `<p class="verdict ${delta > 0.001 ? 'good' : delta < -0.001 ? 'bad' : ''}">${delta > 0.001 ? 'After the AI critique, your calls got more accurate.' : delta < -0.001 ? 'After the AI critique, your calls got less accurate.' : 'The AI critique didn’t change your accuracy.'}</p>`}`;
+  const rows = [
+    ['Calls resolved', `${s.resolved} / ${s.finalized}`],
+    ['Calls you changed', s.flipRate === null ? null : pc(s.flipRate)],
+    ['Challenges you found fair', s.challengesAccepted + s.challengesRejected ? `${s.challengesAccepted} / ${s.challengesAccepted + s.challengesRejected}` : null],
+    ['Typical time per decision', s.medianMinutes === null ? null : `${Math.round(s.medianMinutes)} min`],
+  ].filter(([, v]) => v !== null);
+  return `
+    <h2>${title}</h2>
+    ${head}
+    <ul class="kv">${rows.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>
+    <p class="caption">${note}</p>`;
+}
+
+const main = document.getElementById('main');
+if (r.real.finalized === 0 && r.replay.finalized === 0) {
+  main.innerHTML = `
+    <div class="hero fade"><img src="${emoji('1F4CA')}" alt="" width="96" height="96">
+    <h1>Your report starts with one decision</h1>
+    <p class="sub">Finish a decision and record what happened. Then you'll see whether the AI made your calls better — or just made you more confident.</p></div>`;
+  setCta('<a class="btn primary" href="new.html">Write a decision</a><a class="btn text" href="practice.html">Practice on a past question</a>');
+} else {
+  main.innerHTML = `
+    <div class="fade">
+      ${savedLine}
+      <h1>Did the AI make you better?</h1>
+      <p class="sub">Your miss is the Brier score — how far your % was from what happened.</p>
+      ${block('Your real decisions', r.real, 'Only decisions you wrote yourself count here.')}
+      ${block('Practice questions', r.replay, 'Practice uses questions that were already resolved. It is never mixed into your real numbers.', true)}
+    </div>`;
+  setCta('<a class="btn primary" href="index.html">Back to my decisions</a>');
+}
+</script>
+</body>
+</html>

@@ -26,7 +26,7 @@ DF_API_KEY=... DF_BASE_URL=https://api.groq.com/openai/v1 DF_MODEL=llama-3.1-8b-
 ```
 **Stability check:** the same critic is asked under 4 frames (neutral, investor, customer, operator). Only challenges raised in ≥3 frames count as stable; if none is, the critique is labelled *unstable* and shown as brainstorm, never as evidence.
 
-**Replay set:** `data/replay-questions.json` — 10 already-resolved public questions (sources listed) to practise calibration before your own decisions resolve. Always reported as `replay`.
+**Replay set:** `data/replay-questions.json` — 10 already-resolved public questions (sources listed) to practice calibration before your own decisions resolve. Always reported as `replay`.
 
 If the provider returns 429 / 5xx / times out it is retried once, then the next provider, then the offline critic answers. The run records which critic answered.
 

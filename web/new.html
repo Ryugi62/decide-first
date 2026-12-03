@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide First — write the decision</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="index.html">‹ Decisions</a></div></header>
+<main>
+  <form id="f" class="fade" novalidate>
+    <p class="step">Step 1 of 4</p>
+    <h1>What do you need to decide?</h1>
+    <p class="sub">Pick something you'll know the answer to within a week.</p>
+    <label class="field"><span class="label">The decision</span>
+      <textarea class="input" id="q" rows="2" placeholder="Launch the paid tier to our 40-person waitlist this week?"></textarea></label>
+    <div class="field" style="margin-top:24px"><span class="label">Options</span>
+      <input class="input" id="o1" value="Yes" aria-label="Option 1">
+      <input class="input" id="o2" value="No" aria-label="Option 2">
+    </div>
+    <label class="field"><span class="label">When will you know?</span>
+      <input class="input" id="by" type="date"></label>
+    <p class="hint" id="byhint"></p>
+    <p class="error" id="err" role="alert"></p>
+  </form>
+</main>
+<div class="cta"><div class="cta-in"><button class="btn primary" id="go" form="f" type="submit">Next: write your own call</button></div></div>
+<script type="module">
+import { store, newId, fmtDate, showError } from './app.js';
+import { createDecision } from '../src/domain/decision.js';
+
+const $ = (id) => document.getElementById(id);
+const today = new Date();
+const iso = (n) => new Date(today.getTime() + n * 86_400_000).toISOString().slice(0, 10);
+$('by').min = iso(1); $('by').max = iso(7); $('by').value = iso(7);
+const paintHint = () => { $('byhint').textContent = $('by').value ? `You'll record what happened on ${fmtDate($('by').value)}. Up to 7 days, so you see results fast.` : ''; };
+const paint = () => { $('err').textContent = ''; paintHint(); };
+['q', 'o1', 'o2', 'by'].forEach((id) => $(id).addEventListener('input', paint));
+paint();
+
+const MSG = {
+  OPTIONS_INVALID: 'The two options need to be different.',
+  RESOLVE_BY_INVALID: 'Pick a date after today.',
+  SHORT_LOOP: 'Pick a date within 7 days — short loops are what make the score useful.',
+};
+$('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const miss = [['q', 'Write the decision first.'], ['o1', 'Fill in both options.'], ['o2', 'Fill in both options.'], ['by', 'Pick the date you will know.']].find(([id]) => !$(id).value.trim());
+  if (miss) { showError($('err'), $(miss[0]), miss[1]); return; }
+  try {
+    const d = createDecision({ id: newId(), question: $('q').value, options: [$('o1').value.trim(), $('o2').value.trim()], resolveBy: $('by').value, source: 'real', now: new Date().toISOString() });
+    store.put(d);
+    location.replace(`commit.html?id=${encodeURIComponent(d.id)}`);
+  } catch (err) {
+    showError($('err'), err.code === 'OPTIONS_INVALID' ? $('o2') : err.code ? $('by') : null, MSG[err.code] || 'Something is missing — check the fields above.');
+  }
+});
+</script>
+</body>
+</html>

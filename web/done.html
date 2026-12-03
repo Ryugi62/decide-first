@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide First — saved</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="index.html">‹ Decisions</a></div></header>
+<main id="main"></main>
+<script type="module">
+import { store, param, esc, emoji, setCta, notFound, fmtDate, pct } from './app.js';
+import { isFlip } from '../src/domain/decision.js';
+import { nextHref } from '../src/application/flow.js';
+
+const d = store.get(param('id'));
+if (!d) notFound();
+else if (!d.final) location.replace(nextHref(d));
+else {
+  const mins = Math.max(1, Math.round((Date.parse(d.final.at) - Date.parse(d.createdAt)) / 60_000));
+  const flip = isFlip(d);
+  const practice = d.source === 'replay';
+  document.getElementById('main').innerHTML = `
+    <div class="hero fade">
+      <img src="${emoji(practice ? '1F4CA' : '1F4C5')}" alt="" width="96" height="96">
+      <h1>${flip ? 'You changed your call' : 'You kept your call'}</h1>
+      <p class="sub"><b>${esc(d.final.option)}</b> at ${pct(d.final.probability)} — took ${mins} min.<br>
+      ${practice ? 'This question already has an answer. See how you did.' : `Come back on ${fmtDate(d.resolveBy)} and record what happened. That's when we learn if the AI helped.`}</p>
+    </div>`;
+  setCta(practice
+    ? `<a class="btn primary" href="${nextHref(d)}">Show what actually happened</a><a class="btn text" href="index.html">Later</a>`
+    : `<a class="btn primary" href="index.html">Back to my decisions</a><a class="btn text" href="${nextHref(d)}">It's already resolved — record it now</a>`);
+}
+</script>
+</body>
+</html>

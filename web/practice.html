@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide First — practice</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="index.html">‹ Decisions</a></div></header>
+<main id="main">
+  <p class="step">Practice</p>
+  <h1>Practice on a question that's already resolved</h1>
+  <div class="skel"></div><div class="skel w80"></div><div class="skel w60"></div>
+</main>
+<script type="module">
+import { store, esc, newId, fmtDate, setCta } from './app.js';
+import { startReplay } from '../src/application/flow.js';
+
+const main = document.getElementById('main');
+try {
+  const res = await fetch('../data/replay-questions.json');
+  if (!res.ok) throw new Error(String(res.status));
+  const { questions } = await res.json();
+  const used = new Set(store.list().filter((d) => d.replay).map((d) => d.replay.questionId));
+  const left = questions.filter((q) => !used.has(q.id));
+  main.innerHTML = `
+    <div class="fade">
+      <p class="step">Practice</p>
+      <h1>Practice on a question that's already resolved</h1>
+      <p class="sub">Answer as if it's the day the question was asked. You'll see the real outcome right after. Practice is always kept apart from your real decisions.</p>
+      ${left.length ? `<ul class="list">${left.map((q) => `
+        <li><button class="row" style="width:100%;border:0;background:none;text-align:left" data-id="${esc(q.id)}">
+          <div class="row-main"><p class="row-title full">${esc(q.question)}</p><p class="row-sub">Asked ${fmtDate(q.askedAt)}</p></div>
+          <span class="chev" aria-hidden="true">›</span></button></li>`).join('')}</ul>`
+        : '<p class="caption">You’ve done every practice question. Your report has the results.</p>'}
+    </div>`;
+  if (!left.length) setCta('<a class="btn primary" href="report.html">See my report</a>');
+  main.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => {
+    const q = questions.find((x) => x.id === b.dataset.id);
+    const d = startReplay(q, { id: newId(), realNow: Date.now() });
+    store.put(d);
+    location.href = `commit.html?id=${encodeURIComponent(d.id)}`;
+  }));
+} catch {
+  main.innerHTML = `<h1>Practice questions didn't load</h1><p class="sub">Open the app from a web server (not as a file) and try again.</p>`;
+  setCta('<a class="btn primary" href="practice.html">Try again</a>');
+}
+</script>
+</body>
+</html>
