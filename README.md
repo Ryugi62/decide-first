@@ -2,7 +2,7 @@
 
 > *"AI should not think for founders. It should free them to think better."* — challenge brief, AI Agents for Founders Challenge (HETIC 2026)
 
-**Status: v0 core (2026-12-04).** Domain + critic agent + stability check + calibration report, 28 automated tests, offline end-to-end run. UI, real-user measurements and the Time-Saved Report are not built yet — nothing below claims numbers we have not measured.
+**Status: v1.5 (2026-12-04).** Domain + critic agent + stability check + calibration report + a 10-screen web UI (no build step, data stays in your browser). 35 unit tests + 37 browser end-to-end checks, all offline. Real-user measurements and the Time-Saved Report are not done yet — nothing below claims numbers we have not measured.
 
 ## The problem
 When a founder asks an AI "should we launch the paid tier?" before deciding, the AI tends to agree with whatever framing it is given, and the founder's own reasoning never gets written down — so it can never be checked against what actually happened.
@@ -17,9 +17,12 @@ When a founder asks an AI "should we launch the paid tier?" before deciding, the
 
 ## Run it (no account, no key, cost 0)
 ```bash
-node src/infrastructure/demo.js   # one decision through the whole loop, offline critic
-npm test                          # 28 tests: lock, immutability, checkpoints, retry/fallback, Brier, layering
+python3 -m http.server 8000 --bind 127.0.0.1   # then open http://127.0.0.1:8000/web/ (offline critic by default)
+node src/infrastructure/demo.js   # one decision through the whole loop in the terminal
+npm test                          # 35 tests: lock, immutability, checkpoints, retry/fallback, Brier, layering
+python3 tests/e2e/web_flow.py     # 37 browser checks (needs Playwright): lock, % with no default, back button, report
 ```
+In the web app, **Settings** lets you plug in an optional free-tier model; without it the offline checklist critic answers (no AI call, cost 0).
 Optional free-tier critic (OpenAI-compatible: Groq, OpenRouter `:free` models, local Ollama):
 ```bash
 DF_API_KEY=... DF_BASE_URL=https://api.groq.com/openai/v1 DF_MODEL=llama-3.1-8b-instant node src/infrastructure/demo.js
