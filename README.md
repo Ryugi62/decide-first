@@ -43,6 +43,9 @@ If the provider returns 429 / 5xx / times out it is retried once, then the next 
 - No paid models at runtime; works fully offline.
 - Limits: the offline critic is a fixed checklist, not reasoning; calibration needs ≥10 resolved decisions before the numbers mean much.
 
+## Build window
+Built from scratch during the submission period (first commit 2026-12-04). No pre-existing code from earlier prototypes is reused; no third-party libraries (Node.js built-ins only).
+
 ## AI disclosure
 Built with AI-assisted coding (Claude Code) — declared per challenge rules. Runtime: free-tier or open-weight models only, or none.
 
