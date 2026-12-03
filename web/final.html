@@ -26,7 +26,7 @@ else {
   const acc = cs.filter((c) => c.verdict === 'accept');
   document.getElementById('main').innerHTML = `
     <form id="f" class="fade" novalidate>
-      <p class="step">Step 4 of 4</p>
+      <div class="progress" aria-hidden="true"><span style="width:100%"></span></div><p class="step">Step 4 of 4</p>
       <h1>Your final call</h1>
       <p class="sub">You sealed <b>${esc(d.commitment.option)}</b> at ${pct(d.commitment.probability)}. You found ${acc.length} of ${cs.length} challenges fair.</p>
       ${acc.length ? `<span class="label">What you found fair</span><ul class="fair">${acc.map((c) => `<li>${esc(c.reason)}</li>`).join('')}</ul>` : ''}

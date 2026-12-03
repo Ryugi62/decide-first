@@ -1,0 +1,2 @@
+ok   E4c the % error clears as soon as a value is set
+FAIL E19 every step shows the same progress bar (commit = step 2)

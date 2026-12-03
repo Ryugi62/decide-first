@@ -9,7 +9,7 @@
 <header class="top"><div class="top-in"><a href="index.html">‹ Decisions</a></div></header>
 <main id="main"></main>
 <script type="module">
-import { store, param, esc, setCta, showError, nowFor, notFound, pct } from './app.js';
+import { store, param, esc, setCta, showError, nowFor, notFound, pct, shortDate } from './app.js';
 import { resolveOutcome } from '../src/domain/decision.js';
 import { nextHref, stepOf } from '../src/application/flow.js';
 
@@ -37,7 +37,8 @@ else if (d.source === 'replay') {
       <p class="step">Outcome</p>
       <h1>${esc(d.question)}</h1>
       <p class="context">You sealed <b>${esc(d.commitment.option)}</b> at ${pct(d.commitment.probability)} → final <b>${esc(d.final.option)}</b> at ${pct(d.final.probability)}</p>
-      <p class="sub">Looking back, which option turned out to be the right call? Not what you ended up doing — which one was better. Be honest: this is how you find out whether the AI made you better.</p>
+      ${new Date().toISOString().slice(0, 10) < String(d.resolveBy).slice(0, 10) ? `<p class="notice-line">Due ${shortDate(d.resolveBy)}. Record it only if you already know.</p>` : ''}
+      <p class="sub">Which option turned out to be the better call — not the one you did?</p>
       <div class="choices" role="radiogroup" aria-label="Which option turned out right">
         ${d.options.map((o, i) => `<label class="choice"><input type="radio" name="h" value="${i}">${esc(o)}</label>`).join('')}
       </div>

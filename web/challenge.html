@@ -36,13 +36,13 @@ function render(i) {
   const failed = d.critique.attempts.filter((a) => !a.ok).length;
   main.innerHTML = `
     <form id="f" class="fade" novalidate autocomplete="off">
-      <div class="progress" aria-hidden="true"><span style="width:${((i + 1) / cs.length) * 100}%"></span></div>
+      <div class="progress" aria-hidden="true"><span style="width:${50 + ((i + 1) / cs.length) * 25}%"></span></div>
       <p class="step">Step 3 of 4 · Challenge ${i + 1} of ${cs.length}</p>
       <p class="challenge">${esc(c.text)}</p>
       <p class="meta">Your sealed call: <b>${esc(d.commitment.option)}</b> at ${pct(d.commitment.probability)} · from ${esc(criticLabel(d.critique.critic))}${failed ? ` · ${failed} AI call${failed > 1 ? 's' : ''} failed, fell back` : ''}</p>
-      <h2>Does this change your thinking?</h2>
+      <p class="label q">Does this change your thinking?</p>
       <div class="choices" role="radiogroup" aria-label="Your verdict">
-        <label class="choice"><input type="radio" name="v" value="accept"><span>Yes, it's a fair point<small>I'll weigh it in my final call</small></span></label>
+        <label class="choice"><input type="radio" name="v" value="accept"><span>Yes, it's a fair point<small>Say what it changes, in one line</small></span></label>
         <label class="choice"><input type="radio" name="v" value="reject"><span>No, I've covered this<small>Say how, in one line</small></span></label>
       </div>
       <label class="field"><span class="label">One line on why</span>
@@ -57,7 +57,7 @@ function render(i) {
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!f.v.value) { showError(err, f.v[0], 'Choose yes or no first.'); return; }
-    if (r.value.trim().length < 8) { showError(err, r, 'Write a real line on why — at least 8 characters. It goes into your report.'); return; }
+    if (r.value.trim().length < 8) { showError(err, r, 'Add a bit more — at least 8 characters. This line goes into your report.'); return; }
     d = reviewChallenge(d, { index: i, verdict: f.v.value, reason: r.value });
     store.put(d);
     location.replace(nextHref(d));

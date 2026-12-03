@@ -25,15 +25,15 @@ function block(title, s, note, practice) {
   const delta = s.critiqueDelta;
   const head = delta === null
     ? `<div class="empty-mini"><img src="${emoji('1F4C5')}" alt="" width="48" height="48"><p class="verdict">Record one outcome to see your score.</p></div><p class="caption">${s.unresolved} call${s.unresolved === 1 ? '' : 's'} waiting for what happened.</p>`
-    : `<p class="hero-num">Your miss: <span class="${delta > 0.001 ? 'good' : delta < -0.001 ? 'bad' : ''}">${n2(s.brierCommitted)} → ${n2(s.brierFinal)}</span></p>
-       <p class="caption">Before the AI → after it. 0.25 is a coin flip. Lower is better. (This is the Brier score.)</p>
+    : `<p class="hero-num">${n2(s.brierCommitted)} → <span class="${delta > 0.001 ? 'good' : delta < -0.001 ? 'bad' : 'same'}">${n2(s.brierFinal)}</span></p>
+       <p class="caption">Your miss before the AI → after it. 0.25 is a coin flip. Lower is better. (This is the Brier score.)</p>
        ${s.resolved < ENOUGH
          ? `<p class="verdict">Too early to tell: ${s.resolved} resolved. ${ENOUGH - s.resolved} more and this becomes reliable.</p>`
          : `<p class="verdict ${delta > 0.001 ? 'good' : delta < -0.001 ? 'bad' : ''}">${delta > 0.001 ? 'After the AI critique, your calls got more accurate.' : delta < -0.001 ? 'After the AI critique, your calls got less accurate.' : 'The AI critique didn’t change your accuracy.'}</p>`}`;
   const rows = [
-    ['Calls resolved', `${s.resolved} / ${s.finalized}`],
+    ['Calls resolved', `${s.resolved} of ${s.finalized}`],
     ['Calls you changed', s.flipRate === null ? null : `${Math.round(s.flipRate * s.finalized)} of ${s.finalized}`],
-    ['Challenges you found fair', s.challengesAccepted + s.challengesRejected ? `${s.challengesAccepted} / ${s.challengesAccepted + s.challengesRejected}` : null],
+    ['Challenges you found fair', s.challengesAccepted + s.challengesRejected ? `${s.challengesAccepted} of ${s.challengesAccepted + s.challengesRejected}` : null],
     ['Typical time per decision', s.medianMinutes === null ? null : `${Math.round(s.medianMinutes)} min`],
   ].filter(([, v]) => v !== null);
   return `

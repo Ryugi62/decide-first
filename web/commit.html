@@ -19,7 +19,7 @@ else if (d.commitment) location.replace(nextHref(d));
 else {
   document.getElementById('main').innerHTML = `
     <form id="f" class="fade" novalidate>
-      <p class="step">Step 2 of 4 · ${d.source === 'replay' ? 'Practice' : 'Before the AI'}</p>
+      <div class="progress" aria-hidden="true"><span style="width:50%"></span></div><p class="step">Step 2 of 4 · ${d.source === 'replay' ? 'Practice' : 'Before the AI'}</p>
       <h1>${esc(d.question)}</h1>
       <p class="sub">What would you decide right now, on your own?</p>
       <div class="choices" role="radiogroup" aria-label="Your call">
@@ -39,7 +39,9 @@ else {
   const err = document.getElementById('err');
   const range = lazyRange(p, document.getElementById('pn'), document.getElementById('pw'), () => { err.textContent = ''; });
   f.addEventListener('input', () => { err.textContent = ''; });
-  f.addEventListener('change', (e) => { if (e.target.name === 'opt') document.getElementById('plabel').innerHTML = `How sure are you that <b>${esc(d.options[Number(f.opt.value)])}</b> turns out right?`; });
+  let picked = '';
+  // A % belongs to one option: switching options clears it so it is never sealed against the other one.
+  f.addEventListener('change', (e) => { if (e.target.name !== 'opt') return; if (picked !== '' && picked !== f.opt.value) range.reset(); picked = f.opt.value; document.getElementById('plabel').innerHTML = `How sure are you that <b>${esc(d.options[Number(f.opt.value)])}</b> turns out right?`; });
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     if (f.opt.value === '') { showError(err, f.opt[0], 'Pick the option you would choose.'); return; }

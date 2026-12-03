@@ -53,7 +53,9 @@ export function showError(err, field, text) {
   err.textContent = text;
   const anchor = field && (field.closest('.field') || field.closest('.choices') || field);
   if (anchor && anchor.nextElementSibling !== err) anchor.insertAdjacentElement('afterend', err);
-  err.scrollIntoView({ block: 'center' });
+  if (field && field.setAttribute && field.classList.contains('input')) { field.setAttribute('aria-invalid', 'true'); field.addEventListener('input', () => field.removeAttribute('aria-invalid'), { once: true }); }
+  const box = err.getBoundingClientRect();
+  if (box.top < 72 || box.bottom > window.innerHeight - 160) err.scrollIntoView({ block: 'center' });
   if (field && field.focus) field.focus({ preventScroll: true });
 }
 export const shortDate = (iso) => new Date(`${String(iso).slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
