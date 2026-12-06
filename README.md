@@ -7,6 +7,10 @@
 ## Try it now
 **Live demo (no account, no key, cost 0): https://ryugi62.github.io/decide-first/** — write a decision, seal your own probability, then see the critique unlock. Data stays in your browser.
 
+| Checkpoint 1 — seal your own call first | Checkpoint 2 — answer every challenge |
+|---|---|
+| ![Commit screen: option, 70% slider, reason, then "Seal my call and open the AI"](docs/live-2-checkpoint1-commit.png) | ![Challenge 1 of 5: "Does this change your thinking?" with a required one-line reason](docs/live-3-checkpoint2-challenge.png) |
+
 **Status: v1.7 (2026-12-06).** Domain + critic agent + stability check + calibration report + a 10-screen web UI (no build step). 44 unit tests + 37 browser checks, all offline. **Real-user measurements: 0 so far** — the Time-Saved Report and override log are structured but not yet filled; nothing below claims numbers we have not measured.
 
 Submission documents: [Architecture](docs/ARCHITECTURE.md) · [AI Disclosure](docs/AI-DISCLOSURE.md) · [Human Judgment](docs/HUMAN-JUDGMENT.md) · [Responsible AI](docs/RESPONSIBLE-AI.md) · [Time-Saved Report](docs/TIME-SAVED-REPORT.md)

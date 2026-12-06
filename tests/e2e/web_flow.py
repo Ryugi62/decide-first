@@ -18,7 +18,7 @@ def check(cond, msg):
 with socketserver.TCPServer(('127.0.0.1', 0), partial(H, directory=ROOT)) as srv:
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    base = f'http://127.0.0.1:{port}/web/'
+    base = os.environ.get('DF_E2E_BASE') or f'http://127.0.0.1:{port}/web/'  # DF_E2E_BASE=https://ryugi62.github.io/decide-first/web/ checks the live demo
     with sync_playwright() as p:
         b = p.chromium.launch()
         ctx = b.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page()
