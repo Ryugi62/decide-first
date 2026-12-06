@@ -48,6 +48,7 @@ gathering the strongest counter-arguments, recording the call, and reviewing it 
 - AC8 Given resolved decisions of source real and replay, When the report is built, Then counts, Brier (committed / final), critique delta and flip rate are reported per source.
 - AC10 Given one critic asked under 4 frames (neutral / investor / customer / operator), When a challenge appears in ≥3 frames, Then it is "stable"; if none does, the critique is "unstable" and shown as brainstorm, not evidence; if a frame fails, "insufficient" and the offline critic answers.
 - AC11 Given the replay set, Then it has ≥10 resolved public questions with both outcomes, each with a source, each valid as a short-loop decision.
+- AC13 Given founders, decisions per week and minutes saved per decision, Then the expected weekly effect is their product; a negative saving is reported, never clamped, and the low / mid / high scenarios are all marked as assumptions with the low one ≤ 0.
 - AC9 Given step timestamps, When the report is built, Then minutes per decision (created → finalized) are reported (input to the Time-Saved Report).
 
 ## Architecture

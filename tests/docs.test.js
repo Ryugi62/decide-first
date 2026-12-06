@@ -74,3 +74,34 @@ test('DOC7: no internal traces or secrets in submission documents', () => {
     assert.ok(!/(AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,})/.test(t), `${p} has a key`);
   }
 });
+
+test('DOC8: evidence, prior-art and judging-map documents exist with their sections', () => {
+  const need = {
+    'docs/EVIDENCE.md': ['AUC 0.50', 'Selection bias', 'Small samples', 'Exploratory'],
+    'docs/PRIOR-ART.md': ['## Patents', '## Research', '## Products', 'Search strings', 'US20240177855A1'],
+    'docs/JUDGING-MAP.md': ['Business value & time saved', 'Human judgment by design', 'Agent design & reliability',
+      'Frugality & accessibility', 'User experience', 'Documentation & responsible AI', 'https://ai-agents-founders-hetic-26.devpost.com'],
+  };
+  for (const [p, words] of Object.entries(need)) {
+    assert.ok(existsSync(new URL(`../${p}`, import.meta.url)), `${p} missing`);
+    const t = read(p);
+    for (const w of words) assert.ok(t.includes(w), `${p} lacks "${w}"`);
+    assert.ok(!/\[\[|projects\/|handoff\/|_system\//.test(t), `${p} has internal vault trace`);
+  }
+});
+
+test('DOC9: README opens with the problem and two sources, and names the brief\'s words', () => {
+  const head = read('README.md').split('## Try it now')[0];
+  assert.ok(/arxiv\.org\/abs\/2310\.13548/.test(head), 'sycophancy source missing from the opening');
+  assert.ok(head.includes('docs/EVIDENCE.md'), 'own-data source missing from the opening');
+  for (const w of ['founders', 'critical thinking', 'human checkpoint', 'time saved']) {
+    assert.ok(head.toLowerCase().includes(w), `opening lacks "${w}"`);
+  }
+});
+
+test('DOC10: Time-Saved Report states the expected-effect formula with a non-positive low case', () => {
+  const t = read('docs/TIME-SAVED-REPORT.md');
+  assert.ok(t.includes('## Expected effect'), 'section missing');
+  assert.ok(t.includes('founders × decisions per week × minutes saved per decision'));
+  assert.ok(/\| low \|[^\n]*-\d+/.test(t), 'low row must show a negative or zero value');
+});

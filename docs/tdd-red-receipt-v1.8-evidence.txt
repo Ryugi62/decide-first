@@ -1,0 +1,161 @@
+
+> decide-first@0.1.0 test
+> node --test tests/*.test.js
+
+✔ AC1 no critic is called before commitment (0.745125ms)
+✔ AC6 429 retried once, then next provider, then offline fallback (2.401833ms)
+✔ non-retryable error (401) skips straight to next provider (0.253709ms)
+✔ provider returning empty challenges counts as failure (0.189ms)
+✔ AC7 no providers → offline critic, cost 0 (0.231417ms)
+✔ domain imports only domain (no node:, no other layer) (1.307ms)
+✔ application imports only domain or itself (0.435834ms)
+✔ domain has no clock or I/O globals (0.3135ms)
+✔ DOC1: the six submission documents exist (0.559958ms)
+✔ DOC2: each document has its required sections (3.688583ms)
+✔ DOC3: Responsible AI lists at least 5 limits (0.167542ms)
+✔ DOC4: comparison table names at least 6 existing tools with links (0.145167ms)
+✖ DOC5: test counts written in README equal the counts in the code (1.519625ms)
+✔ DOC6: metric definition sentence is identical in README and Time-Saved Report (0.789625ms)
+✔ DOC7: no internal traces or secrets in submission documents (0.321708ms)
+✖ DOC8: evidence, prior-art and judging-map documents exist with their sections (0.127917ms)
+✖ DOC9: README opens with the problem and two sources, and names the brief's words (0.109834ms)
+✖ DOC10: Time-Saved Report states the expected-effect formula with a non-positive low case (0.114875ms)
+✔ resolve-by beyond 7 days is rejected (short loop) (1.331ms)
+✔ AC2 sealed commitment is immutable (0.422875ms)
+✔ commitment needs probability in [0.01,0.99], known option, >=1 reason (0.21675ms)
+✔ AC1 critique cannot attach before commitment (0.166125ms)
+✔ AC3/AC4 every challenge needs a reviewed verdict with reason before finalize (0.390083ms)
+✔ finalize requires a critique first (0.128834ms)
+✔ domain objects are not mutated (0.159042ms)
+✔ AC7 brier exact (0.153ms)
+✔ AC8/AC9 report separates real and replay; Brier on committed vs final; flips; minutes (0.599709ms)
+✔ report never merges sources and counts unresolved (0.251292ms)
+✔ AC5 critic prompt argues against and hides probability (0.395667ms)
+✔ UI1 stepOf follows the lock order: commit → challenge → final → outcome → resolved (1.851875ms)
+✔ UI2 nextHref never points past the lock (no critique link before commitment) (0.213584ms)
+✔ UI3 startReplay builds a valid replay decision from a solved question, dated at askedAt (1.358458ms)
+✔ UI4 replayNow keeps real elapsed minutes on the replay timeline (time-per-decision stays honest) (0.083417ms)
+✔ UI5 summaryLine labels replay and never shows a probability before the outcome step (0.143333ms)
+✔ UI6 store round-trips decisions and settings through a Storage-like object (0.495375ms)
+✔ UI7 store survives corrupted storage (no crash, empty list) (0.062541ms)
+✔ contract: posts chat completion with prompt (no probability) and parses challenges (0.941875ms)
+✔ contract: http error surfaces status for retry policy (0.690459ms)
+✔ contract: timeout surfaces TIMEOUT code (12.581541ms)
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/ryugi62/dev/decide-first/src/domain/impact.js' imported from /Users/ryugi62/dev/decide-first/tests/impact.test.js
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/ryugi62/dev/decide-first/src/domain/impact.js'
+}
+
+Node.js v24.20.0
+✖ tests/impact.test.js (48.800083ms)
+✔ replay set: >=10 resolved questions, both outcomes present, every item valid (0.488834ms)
+✔ there are exactly 4 frames (0.373875ms)
+✔ challenge raised in >=3 of 4 frames is stable (0.460458ms)
+✔ no shared challenge across frames → unstable, no conclusion (0.356792ms)
+✔ fewer than 4 answered frames → insufficient (0.057ms)
+✔ use case asks one critic under all 4 frames and attaches stability (0.406041ms)
+✔ AC12: a frame that times out once is retried once (free-tier timeout measured 12/04), so the verdict is not insufficient (0.501625ms)
+✔ AC12: a non-retryable error (401) is not retried (0.167625ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 43
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.294958
+
+✖ failing tests:
+
+test at tests/docs.test.js:50:1
+✖ DOC5: test counts written in README equal the counts in the code (1.519625ms)
+  AssertionError [ERR_ASSERTION]: README says 44 unit tests, code has 50
+  
+  44 !== 50
+  
+      at TestContext.<anonymous> (file:///Users/ryugi62/dev/decide-first/tests/docs.test.js:57:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 44,
+    expected: 50,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/docs.test.js:78:1
+✖ DOC8: evidence, prior-art and judging-map documents exist with their sections (0.127917ms)
+  AssertionError [ERR_ASSERTION]: docs/EVIDENCE.md missing
+      at TestContext.<anonymous> (file:///Users/ryugi62/dev/decide-first/tests/docs.test.js:86:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/docs.test.js:93:1
+✖ DOC9: README opens with the problem and two sources, and names the brief's words (0.109834ms)
+  AssertionError [ERR_ASSERTION]: sycophancy source missing from the opening
+      at TestContext.<anonymous> (file:///Users/ryugi62/dev/decide-first/tests/docs.test.js:95:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/docs.test.js:102:1
+✖ DOC10: Time-Saved Report states the expected-effect formula with a non-positive low case (0.114875ms)
+  AssertionError [ERR_ASSERTION]: section missing
+      at TestContext.<anonymous> (file:///Users/ryugi62/dev/decide-first/tests/docs.test.js:104:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/impact.test.js:1:1
+✖ tests/impact.test.js (48.800083ms)
+  'test failed'

@@ -27,3 +27,17 @@
 
 ## Where time is expected to be saved (hypothesis, not a claim)
 The saving we expect is not in the first decision — writing first takes longer than asking a chatbot. It is in the review: a decision whose reasons and probability were sealed does not need to be reconstructed and re-argued later. Until measured, we report this as a hypothesis.
+
+## Expected effect (formula and assumptions — not a measurement)
+Weekly minutes saved = founders × decisions per week × minutes saved per decision (code: `src/domain/impact.js`, unit test AC13).
+
+| Scenario | Founders | Decisions per week | Minutes saved per decision | Minutes per week |
+|---|---|---|---|---|
+| low | 20 | 1 | -5 | -100 |
+| mid | 20 | 2 | 5 | 200 |
+| high | 20 | 3 | 15 | 900 |
+
+- Founders = one incubator cohort of 20 (the paid-payer hypothesis in the README). Assumption.
+- Decisions per week and minutes saved per decision are **assumptions with no source yet**. The low case is negative on purpose: writing your own call first takes longer than asking a chatbot, and if the later review is not used the tool costs time.
+- These rows will be replaced by measured values as real runs arrive; until then nothing here is a claim.
+

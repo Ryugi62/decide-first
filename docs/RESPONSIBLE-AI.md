@@ -20,6 +20,7 @@ In the author's own record of 159 competition entries, AI mock-judge scores did 
 6. **Short loop only.** Decisions must resolve within 7 days so outcomes arrive during use. Long-horizon decisions (fundraising, hiring) are out of scope for now.
 7. **Free-tier models change.** `gemini-2.5-flash-lite` returned 404 for new users on 2026-12-04; model names in the docs may need updating.
 8. **Framing bias remains.** The critic argues against the founder's chosen option, which can over-weight downside. Checkpoint 2 exists so the founder can reject weak challenges with a reason.
+9. **The motivating data is exploratory and selection-biased.** The 159-entry comparison was run after results were known and covers only entries we submitted; small-sample intervals are in [Evidence](EVIDENCE.md).
 
 ## Privacy and secrets
 API keys are entered by the user, stored only in their browser, and never committed. Unit test DOC7 fails if a key pattern appears in the documents.
